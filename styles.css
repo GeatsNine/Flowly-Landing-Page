@@ -111,6 +111,16 @@ h2 {
 }
 /* ----------------------------------------------------- */
 
+.menu-icon, .close-icon {
+    width: 60px;
+    display: none;
+
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
 .grid {
     display: grid;
     gap: 32px;
@@ -132,10 +142,18 @@ h2 {
 .navbar {
     padding-block: 20px;
     font-size: 18px;
+    /* gap: 360px; */
 
     display: flex;
     align-items: center;
     justify-content: space-between;
+}
+
+.nav-panel {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
 }
 
 .nav-links {
@@ -146,6 +164,8 @@ h2 {
     gap: 40px;
     margin: 0;
     padding: 0;
+
+    margin-left: auto;
 }
 
 .nav-actions {
@@ -153,9 +173,9 @@ h2 {
     align-items: center;
     font-weight: 600;
     gap: 24px;
-    margin: 0;
-    padding: 0;
     color: var(--color-text);
+
+    margin-left: auto;
 }
 
 .nav-links a, 
@@ -896,12 +916,69 @@ hr {
         width: auto;
     }
 
-    .nav-links {
+    .nav-links, .nav-actions {
         display: none;
     }
 
-    .nav-actions a:not(.nav-btn) {
-        display: none;
+    .menu-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .nav-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+
+        width: 80%;
+        max-width: 320px;
+        height: 100dvh;
+
+        padding: 32px;
+
+        background-color: var(--color-surface);
+
+        display: flex;
+        flex-direction: column;
+
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+
+        z-index: 1000;
+    }
+
+    /* Only controls open/closed state */
+    .nav-panel.open {
+        transform: translateX(0);
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 28px;
+
+        margin: 48px 0;
+        padding: 0;
+    }
+
+    .nav-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 20px;
+
+        margin: 0;
+    }
+
+    .close-icon {
+        display: flex;
+        margin-left: auto;
+
+        cursor: pointer;
     }
 
     .hero h1 {
