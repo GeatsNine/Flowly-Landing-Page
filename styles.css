@@ -581,15 +581,19 @@ h2 {
 }
 
 .pricing-card h3 {
-    font-size: 18.67px;
-    font-weight: normal;
-    color: var(--color-text-muted);
-
     margin: 43px 0;
 }
 
-.pricing-card h3 span {
+.pricing-card .plan-price {
     font-size: 48px;
+}
+
+.pricing-card .plan-label,
+.pricing-card h3 {
+    font-size: 18.67px;
+    font-weight: normal;
+
+    color: var(--color-text-muted);
 }
 
 .pricing-card li {

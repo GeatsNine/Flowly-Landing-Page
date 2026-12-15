@@ -310,15 +310,17 @@
         <h2 class="headline">Simple pricing for growing businesses</h2>
         
         <div class="pricing-toggle">
-            <button class="pricing-toggle-btn active">Monthly</button>
-            <button class="pricing-toggle-btn">Yearly</button>
+            <button type="button" class="pricing-toggle-btn active" id="monthly-btn">Monthly</button>
+            <button type="button" class="pricing-toggle-btn" id="yearly-btn">Yearly</button>
         </div>
 
         <div class="grid pricing-layout">
           <article class="card-style pricing-card">
             <span>Starter</span>
             <p class="description">Perfect for solo freelancers getting organized.</p>
-            <h3><span>$19</span>/month</h3>
+            <h3>
+              <span class="plan-price">$19</span>/<span class="plan-label">month</span>
+            </h3>
             <ul class="benefits-list description">
               <li>Up to 15 Active Clients</li>
               <li>Core Dashboard Views</li>
@@ -335,7 +337,9 @@
             </div>
             
             <p class="description">Best for growing consultants and coaches.</p>
-            <h3><span>$39</span>/month</h3>
+            <h3>
+              <span class="plan-price">$39</span>/<span class="plan-label">month</span>
+            </h3>
             <ul class="benefits-list description">
               <li>Unlimited Active Clients</li>
               <li>Custom Client Portals</li>
@@ -349,7 +353,9 @@
           <article class="card-style pricing-card">
             <span>Team</span>
             <p class="description">Optimized for collaborative small agencies.</p>
-            <h3><span>$79</span>/month</h3>
+            <h3>
+              <span class="plan-price">$79</span>/<span class="plan-label">month</span>
+            </h3>
             <ul class="benefits-list description">
               <li>Everything in Professional</li>
               <li>Up to 5 Team Seats Included</li>
