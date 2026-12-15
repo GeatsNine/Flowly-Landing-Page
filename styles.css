@@ -456,8 +456,12 @@ h2 {
     margin-top: 96px;
 }
 
-.testimonials h2, #pricing h2 {
+.testimonials h2 {
     margin-bottom: 75px;
+}
+
+#pricing h2 {
+    margin-bottom: 32px;
 }
 
 .testimonials-card p {
@@ -494,6 +498,36 @@ h2 {
 .testimonials-name img {
     width: 54px;
     height: auto;
+}
+
+.pricing-toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 48px;
+
+    margin-bottom: 32px;
+}
+
+.pricing-toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 0;
+    margin: 0;
+    border-bottom: 2px solid transparent;
+
+    color: var(--color-text);
+
+    display: inline-block;
+    font-size: 20px;
+}
+
+.pricing-toggle-btn.active {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
 }
 
 .pricing-card {
