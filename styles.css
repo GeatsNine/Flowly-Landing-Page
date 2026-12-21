@@ -830,11 +830,6 @@ hr {
     margin-top: 20px;
 }
 
-/* #nameError,
-#emailError {
-    display: none;
-} */
-
 #nameError,
 #emailError {
     display: block;
@@ -852,8 +847,46 @@ hr {
     font-size: 16px;
     color: var(--color-text);
     text-align: center;
-    
+
     margin-top: 20px;
+}
+
+.dashboard-table {
+    background-color: var(--color-surface);
+    border-radius: 10px;
+    border: solid 1px var(--color-border);
+
+    padding: 40px;
+
+    width: min(1080px, calc(100% - 40px));
+
+    text-align: left;
+
+    margin: auto;
+}
+
+.dashboard-table thead {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color-text-muted);
+}
+
+.dashboard-table tbody {
+    font-size: 16px;
+    font-weight: normal;
+    color: var(--color-text-muted);
+}
+
+.dashboard-table th {
+    padding-bottom: 14px;
+    padding-right: 24px;
+    
+    border-bottom: dashed 3px var(--color-border);
+}
+
+.dashboard-table td {
+    padding-top: 14px;
+    padding-right: 24px;
 }
 
 @media (max-width: 1024px) {

@@ -15,6 +15,7 @@ closeIcon.addEventListener("click", () => {
     mobileMenu.classList.remove("open");
 });
 
+// Pricing toggle features
 const monthlyBtn = document.getElementById("monthly-btn");
 const yearlyBtn = document.getElementById("yearly-btn");
 
@@ -50,6 +51,7 @@ yearlyBtn.addEventListener("click", () => {
     });
 })
 
+// Signup modal and Close modal feature
 const getStartedBtn = document.getElementById("get-started-btn");
 const closeModal = document.querySelector(".close-modal");
 const signupModal = document.querySelector(".signup-modal");
@@ -113,3 +115,31 @@ function checkEmailInput(email) {
         return true;
     }
 }
+
+// Flowly Dashboard Part 1
+const clients = [
+    {
+        name: "Alex Hormozi",
+        email: "alexhormozi@yahoo.com",
+        status: "active",
+        nextAppointment: "5pm"
+    },
+    {
+        name: "Jackson Yew",
+        email: "jacksonyew@gmail.com",
+        status: "completed",
+        nextAppointment: "10am"
+    },
+    {
+        name: "Reeve Yew",
+        email: "reeveyew@gmail.com",
+        status: "inactive",
+        nextAppointment: "none"
+    },
+    {
+        name: "Cody Hong",
+        email: "codyhong@gmail.com",
+        status: "lead",
+        nextAppointment: "11pm"
+    },
+]
