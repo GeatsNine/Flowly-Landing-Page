@@ -49,3 +49,67 @@ yearlyBtn.addEventListener("click", () => {
         cur.textContent = yearlyPlanPrice[idx];
     });
 })
+
+const getStartedBtn = document.getElementById("get-started-btn");
+const closeModal = document.querySelector(".close-modal");
+const signupModal = document.querySelector(".signup-modal");
+const successModal = document.querySelector(".success-modal");
+const closeSuccessModal = document.querySelector(".close-success-modal");
+
+getStartedBtn.addEventListener("click", () => {
+    signupModal.showModal();
+});
+
+closeModal.addEventListener("click", () => {
+    signupModal.close();
+});
+
+closeSuccessModal.addEventListener("click", () => {
+    successModal.close();
+});
+
+const form = document.querySelector("form");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const nameError = document.getElementById("nameError");
+const emailError = document.getElementById("emailError");
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const name = nameInput.value;
+    const email = emailInput.value;
+
+    const validInputName = checkNameInput(name);
+    const validInputEmail = checkEmailInput(email);
+
+    if (validInputName && validInputEmail) {
+        form.reset();
+        signupModal.close();
+        successModal.showModal();
+    }
+});
+
+function checkNameInput(name) {
+    if (name.trim().length === 0) {
+        nameError.textContent = "Please enter your name without leaving blank.";
+        nameInput.classList.add("errorInput");
+        return false;
+    } else {
+        nameInput.classList.remove("errorInput");
+        nameError.textContent = "";
+        return true;
+    }
+}
+
+function checkEmailInput(email) {
+    if (email.trim().length === 0 || !email.includes("@")) {
+        emailError.textContent = "Please enter your email correctly.";
+        emailInput.classList.add("errorInput");
+        return false;
+    } else {
+        emailInput.classList.remove("errorInput");
+        emailError.textContent = "";
+        return true;
+    }
+}

@@ -763,7 +763,8 @@ hr {
     display: none;
 }
 
-.signup-modal {
+.signup-modal,
+.success-modal {
     width: min(800px, calc(100% - 40px));
     border: solid 1px var(--color-border);
     border-radius: 10px;
@@ -774,7 +775,8 @@ hr {
     background-color: var(--color-secondary-background);
 }
 
-.close-modal {
+.close-modal,
+.close-success-modal {
     background: none;
     border: none;
 
@@ -783,13 +785,19 @@ hr {
     cursor: pointer;
 }
 
-.signup-modal h2 {
+.signup-modal h2,
+.success-modal h2 {
     font-size: 40px;
     color: var(--color-heading);
 
     text-align: center;
 
-    margin-top: 24px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.signup-modal form {
+    margin-top: 40px;
     margin-bottom: 40px;
 }
 
@@ -798,19 +806,53 @@ hr {
     font-weight: 400;
     color: var(--color-text);
 
+    display: block;
+
     margin-bottom: 4px;
 }
 
 .signup-modal input {
     width: 100%;
     height: 32px;
-    margin-bottom: 24px;
+
+    outline: none;
+    border: 1px solid var(--color-border);
+}
+
+.signup-modal input:focus {
+    border: solid 2px var(--color-primary);
 }
 
 .signup-modal .nav-btn {
     font-size: 18px;
     font-weight: bold;
 
+    margin-top: 20px;
+}
+
+/* #nameError,
+#emailError {
+    display: none;
+} */
+
+#nameError,
+#emailError {
+    display: block;
+    margin-top: 4px;
+    margin-bottom: 24px;
+
+    color: red;
+}
+
+.signup-modal input.errorInput {
+    border: solid 2px red;
+}
+
+.success-modal p {
+    font-size: 16px;
+    color: var(--color-text);
+    text-align: center;
+    
     margin-top: 20px;
 }
 
