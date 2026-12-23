@@ -148,14 +148,28 @@ const dashboardInfo = document.getElementById("dashboard-info");
 
 clients.forEach((client) => {
     const row = document.createElement("tr");
+
     const dataName = document.createElement("td");
     dataName.textContent = client.name;
 
     const dataEmail = document.createElement("td");
     dataEmail.textContent = client.email;
     
+    const statusBadge = document.createElement("span");
+    statusBadge.textContent = client.status;
+
+    statusBadge.classList.add("status-badge");
+
+    if (client.status === "active") {
+        statusBadge.classList.add("status-active");
+    } else if (client.status === "inactive") {
+        statusBadge.classList.add("status-inactive");
+    } else if (client.status === "lead") {
+        statusBadge.classList.add("status-lead");
+    }
+
     const dataStatus = document.createElement("td");
-    dataStatus.textContent = client.status;
+    dataStatus.appendChild(statusBadge);
 
     const dataAppointment = document.createElement("td");
     dataAppointment.textContent = client.nextAppointment;

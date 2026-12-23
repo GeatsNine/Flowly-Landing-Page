@@ -878,15 +878,37 @@ hr {
 }
 
 .dashboard-table th {
-    padding-bottom: 14px;
+    padding-bottom: 24px;
     padding-right: 24px;
     
     border-bottom: dashed 3px var(--color-border);
 }
 
 .dashboard-table td {
-    padding-top: 14px;
+    padding-top: 36px;
     padding-right: 24px;
+}
+
+.status-inactive {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+
+.status-active {
+    background-color: #D1FAE5;
+    color: #047857;
+}
+
+.status-lead {
+    background-color: #B40909;
+    color: #FEC7C7;
+}
+
+.status-badge {
+    padding: 10px;
+    border-radius: 10px;
+
+    font-weight: bold;
 }
 
 @media (max-width: 1024px) {
