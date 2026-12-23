@@ -143,3 +143,24 @@ const clients = [
         nextAppointment: "11pm"
     },
 ]
+
+const dashboardInfo = document.getElementById("dashboard-info");
+
+clients.forEach((client) => {
+    const row = document.createElement("tr");
+    const dataName = document.createElement("td");
+    dataName.textContent = client.name;
+
+    const dataEmail = document.createElement("td");
+    dataEmail.textContent = client.email;
+    
+    const dataStatus = document.createElement("td");
+    dataStatus.textContent = client.status;
+
+    const dataAppointment = document.createElement("td");
+    dataAppointment.textContent = client.nextAppointment;
+
+    row.append(dataName, dataEmail, dataStatus, dataAppointment);
+
+    dashboardInfo.appendChild(row);
+});
