@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Flowly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link href="styles.css" rel="stylesheet">
+    <link href="dashboard.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <nav class="dashboard-navbar">
+          <a href="#" class="logo">
+            <img
+              class="logo-img"
+              src="./assets/images/brand.png"
+              alt="Flowly brand"
+            />
+          </a>
+
+          <ul class="sidebar-links">
+            <li><a href="#Overview">Overview</a></li>
+            <li><a href="#clients">Clients</a></li>
+            <li><a href="#Projects">Projects</a></li>
+            <li><a href="#Appointments">Appointments</a></li>
+            <li><a href="#Tasks">Tasks</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="dashboard-main">
+        <header class="site-dashboard-header">
+          <div class="dashboard-header">
+            <p>Workspace / Clients</p>
+            <p class="account-logo"><span>JX</span></p>
+          </div>
+        </header>
+        <section class="clients-section" id="clients">
+          <div class="clients-section-row-one">
+            <div>
+              <h1>Clients</h1>
+              <p>Manage and Organize your client relationships.</p>
+            </div>
+            <button type="button" class="primary btn">
+              + Add Button
+            </button>
+          </div>
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                  <th>CLIENT</th>
+                  <th>EMAIL</th>
+                  <th>STATUS</th>
+                  <th>APPOINTMENT</th>
+              </tr>
+              </thead>
+              
+              <tbody id="dashboard-info">
+              </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+    <script src="dashboard-script.js"></script>
+  </body>
+</html>

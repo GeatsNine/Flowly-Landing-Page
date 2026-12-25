@@ -851,66 +851,6 @@ hr {
     margin-top: 20px;
 }
 
-.dashboard-table {
-    background-color: var(--color-surface);
-    border-radius: 10px;
-    border: solid 1px var(--color-border);
-
-    padding: 40px;
-
-    width: min(1080px, calc(100% - 40px));
-
-    text-align: left;
-
-    margin: auto;
-}
-
-.dashboard-table thead {
-    font-size: 18px;
-    font-weight: bold;
-    color: var(--color-text-muted);
-}
-
-.dashboard-table tbody {
-    font-size: 16px;
-    font-weight: normal;
-    color: var(--color-text-muted);
-}
-
-.dashboard-table th {
-    padding-bottom: 24px;
-    padding-right: 24px;
-    
-    border-bottom: dashed 3px var(--color-border);
-}
-
-.dashboard-table td {
-    padding-top: 36px;
-    padding-right: 24px;
-}
-
-.status-inactive {
-    background-color: #FEF3C7;
-    color: #B45309;
-}
-
-.status-active {
-    background-color: #D1FAE5;
-    color: #047857;
-}
-
-.status-lead {
-    background-color: #B40909;
-    color: #FEC7C7;
-}
-
-.status-badge {
-    padding: 10px;
-    border-radius: 10px;
-
-    font-weight: bold;
-}
-
 @media (max-width: 1024px) {
     .padding {
         padding-block: 64px;
