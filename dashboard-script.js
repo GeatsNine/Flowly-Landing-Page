@@ -113,7 +113,24 @@ function renderClients() {
 
         statusBadge.classList.add("status-badge");
 
-        const status = client.status.toLowerCase()
+        const status = client.status.toLowerCase();
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.innerHTML = `
+            <img src="./assets/icons/delete-icon.png" alt="" width="20">
+        `;
+
+        deleteBtn.type = "button";
+        deleteBtn.setAttribute("aria-label", "Delete client");
+        deleteBtn.classList.add("delete-btn");
+
+        deleteBtn.addEventListener("click", () => {
+            console.log(client.name);
+            console.log(client.id);
+        });
+
+        const deleteBtnCell = document.createElement("td");
+        deleteBtnCell.appendChild(deleteBtn)
 
         if (status === "active") {
             statusBadge.classList.add("status-active");
@@ -131,7 +148,7 @@ function renderClients() {
         const dataAppointment = document.createElement("td");
         dataAppointment.textContent = client.nextAppointment;
 
-        row.append(dataName, dataEmail, dataStatus, dataAppointment);
+        row.append(dataName, dataEmail, dataStatus, dataAppointment, deleteBtnCell);
 
         dashboardInfo.appendChild(row);
     });
