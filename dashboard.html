@@ -69,7 +69,7 @@
     </div>
   </body>
   <dialog class="add-client-modal">
-    <button class="close-client-modal" type="button">
+    <button class="close-client-modal" type="button" aria-label="Close modal">
       <img
         src="./assets/icons/close-icon.png"
         alt=""
@@ -99,8 +99,8 @@
       </select>
 
       <label for="date-time">Next appointment:</label>
-      <input id="date-time" name="date" type="datetime-local" placeholder="Select date and time">
-      
+      <input id="date-time" name="date" type="datetime-local">
+
       <button id="cancel-btn" type="button" class="secondary nav-btn">
         Cancel
       </button>
@@ -109,6 +109,17 @@
         Add Client
       </button>
     </form>
+  </dialog>
+  <dialog class="success-add-client-modal">
+    <button class="close-success-add-client-modal" type="button" aria-label="Close modal">
+      <img
+        src="./assets/icons/close-icon.png"
+        alt=""
+        width="30"
+      />
+    </button>
+    <h2>Successfully adding new client!</h2>
+    <p>Thanks for adding up for the Flowly dashboard.</p>
   </dialog>
   <script src="dashboard-script.js"></script>
 </html>

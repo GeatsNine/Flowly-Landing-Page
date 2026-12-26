@@ -88,6 +88,9 @@ const dateTimeInput = document.getElementById("date-time");
 const nameError = document.getElementById("nameError");
 const emailError = document.getElementById("emailError");
 
+const successAddClientModal = document.querySelector(".success-add-client-modal");
+const closeSuccessAddClientModal = document.querySelector(".close-success-add-client-modal");
+
 form.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -100,14 +103,22 @@ form.addEventListener("submit", (e) => {
     const validInputEmail = checkEmailInput(email);
 
     if (validInputName && validInputEmail) {
-        console.log({
+        const newClient = {
             name,
             email,
             status,
             nextAppointment: dateTime || "Not scheduled"
-        })
+        }
+        clients.push(newClient);
+        console.log(clients)
         form.reset();
+        clientModal.close();
+        successAddClientModal.showModal();
     }
+});
+
+closeSuccessAddClientModal.addEventListener("click", () => {
+    successAddClientModal.close();
 });
 
 function checkNameInput(name) {

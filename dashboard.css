@@ -173,7 +173,8 @@ body {
 }
 
 .clients-section-row-one p,
-.add-client-modal p {
+.add-client-modal p,
+.success-add-client-modal p {
     color: var(--color-text-muted);
     margin-top: 8px;
 }
@@ -182,7 +183,8 @@ body {
     font-weight: bold;
 }
 
-.add-client-modal {
+.add-client-modal,
+.success-add-client-modal {
     width: min(800px, calc(100% - 40px));
     border: solid 1px var(--color-border);
     border-radius: 10px;
@@ -193,11 +195,10 @@ body {
     background-color: var(--color-secondary-background);
 }
 
-.add-client-modal h2 {
+.add-client-modal h2,
+.success-add-client-modal h2 {
     font-size: 40px;
     color: var(--color-heading);
-
-    text-align: left;
 }
 
 .add-client-modal form {
@@ -248,8 +249,7 @@ body {
 }
 
 #nameError,
-#emailError,
-#dateTimeError {
+#emailError {
     display: block;
     margin-top: 4px;
     margin-bottom: 24px;
@@ -257,11 +257,18 @@ body {
     color: red;
 }
 
-.close-client-modal {
+.close-client-modal,
+.close-success-add-client-modal {
     background: none;
     border: none;
 
     margin-left: auto;
     display: flex;
     cursor: pointer;
+}
+
+.success-add-client-modal h2,
+.success-add-client-modal p {
+    margin-top: 20px;
+    text-align: center;
 }
