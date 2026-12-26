@@ -115,11 +115,18 @@ body {
     background-color: #FEC7C7;
 }
 
+.status-completed {
+    background-color: #E0E7FF;
+    color: #4338CA;
+}
+
 .status-badge {
     padding: 10px;
     border-radius: 10px;
 
     font-weight: bold;
+
+    text-transform: capitalize;
 }
 
 .site-dashboard-header {

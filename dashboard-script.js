@@ -28,38 +28,7 @@ const clients = [
 
 const dashboardInfo = document.getElementById("dashboard-info");
 
-clients.forEach((client) => {
-    const row = document.createElement("tr");
-
-    const dataName = document.createElement("td");
-    dataName.textContent = client.name;
-
-    const dataEmail = document.createElement("td");
-    dataEmail.textContent = client.email;
-    
-    const statusBadge = document.createElement("span");
-    statusBadge.textContent = client.status;
-
-    statusBadge.classList.add("status-badge");
-
-    if (client.status.toLowerCase() === "active") {
-        statusBadge.classList.add("status-active");
-    } else if (client.status.toLowerCase() === "inactive") {
-        statusBadge.classList.add("status-inactive");
-    } else if (client.status.toLowerCase() === "lead") {
-        statusBadge.classList.add("status-lead");
-    }
-
-    const dataStatus = document.createElement("td");
-    dataStatus.appendChild(statusBadge);
-
-    const dataAppointment = document.createElement("td");
-    dataAppointment.textContent = client.nextAppointment;
-
-    row.append(dataName, dataEmail, dataStatus, dataAppointment);
-
-    dashboardInfo.appendChild(row);
-});
+renderClients();
 
 const openClientModalBtn = document.getElementById("open-client-modal-btn");
 const closeClientModalIcon = document.querySelector(".close-client-modal");
@@ -110,7 +79,8 @@ form.addEventListener("submit", (e) => {
             nextAppointment: dateTime || "Not scheduled"
         }
         clients.push(newClient);
-        console.log(clients)
+        // console.log(clients);
+        renderClients();
         form.reset();
         clientModal.close();
         successAddClientModal.showModal();
@@ -120,6 +90,47 @@ form.addEventListener("submit", (e) => {
 closeSuccessAddClientModal.addEventListener("click", () => {
     successAddClientModal.close();
 });
+
+function renderClients() {
+    dashboardInfo.innerHTML = "";
+
+    clients.forEach((client) => {
+        const row = document.createElement("tr");
+
+        const dataName = document.createElement("td");
+        dataName.textContent = client.name;
+
+        const dataEmail = document.createElement("td");
+        dataEmail.textContent = client.email;
+        
+        const statusBadge = document.createElement("span");
+        statusBadge.textContent = client.status;
+
+        statusBadge.classList.add("status-badge");
+
+        const status = client.status.toLowerCase()
+
+        if (status === "active") {
+            statusBadge.classList.add("status-active");
+        } else if (status === "inactive") {
+            statusBadge.classList.add("status-inactive");
+        } else if (status === "lead") {
+            statusBadge.classList.add("status-lead");
+        } else if (status === "completed") {
+            statusBadge.classList.add("status-completed");
+        }
+
+        const dataStatus = document.createElement("td");
+        dataStatus.appendChild(statusBadge);
+
+        const dataAppointment = document.createElement("td");
+        dataAppointment.textContent = client.nextAppointment;
+
+        row.append(dataName, dataEmail, dataStatus, dataAppointment);
+
+        dashboardInfo.appendChild(row);
+    });
+}
 
 function checkNameInput(name) {
     if (name.length === 0) {
