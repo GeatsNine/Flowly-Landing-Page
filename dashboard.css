@@ -248,7 +248,8 @@ body {
 }
 
 #nameError,
-#emailError {
+#emailError,
+#dateTimeError {
     display: block;
     margin-top: 4px;
     margin-bottom: 24px;

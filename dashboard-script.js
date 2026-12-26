@@ -60,3 +60,76 @@ clients.forEach((client) => {
 
     dashboardInfo.appendChild(row);
 });
+
+const openClientModalBtn = document.getElementById("open-client-modal-btn");
+const closeClientModalIcon = document.querySelector(".close-client-modal");
+const cancelBtn = document.getElementById("cancel-btn");
+const clientModal = document.querySelector(".add-client-modal");
+
+openClientModalBtn.addEventListener("click", () => {
+    clientModal.showModal();
+});
+
+closeClientModalIcon.addEventListener("click", () => {
+    clientModal.close();
+});
+
+cancelBtn.addEventListener("click", () => {
+    clientModal.close();
+});
+
+const form = clientModal.querySelector("form");
+
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const statusSelect = document.getElementById("status");
+const dateTimeInput = document.getElementById("date-time");
+
+const nameError = document.getElementById("nameError");
+const emailError = document.getElementById("emailError");
+
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const status = statusSelect.value;
+    const dateTime = dateTimeInput.value;
+
+    const validInputName = checkNameInput(name);
+    const validInputEmail = checkEmailInput(email);
+
+    if (validInputName && validInputEmail) {
+        console.log({
+            name,
+            email,
+            status,
+            nextAppointment: dateTime || "Not scheduled"
+        })
+        form.reset();
+    }
+});
+
+function checkNameInput(name) {
+    if (name.length === 0) {
+        nameError.textContent = "Please enter your client's name without leaving blank.";
+        nameInput.classList.add("errorInput");
+        return false;
+    } else {
+        nameInput.classList.remove("errorInput");
+        nameError.textContent = "";
+        return true;
+    }
+}
+
+function checkEmailInput(email) {
+    if (email.length === 0 || !email.includes("@")) {
+        emailError.textContent = "Please enter your client's email correctly.";
+        emailInput.classList.add("errorInput");
+        return false;
+    } else {
+        emailInput.classList.remove("errorInput");
+        emailError.textContent = "";
+        return true;
+    }
+}
