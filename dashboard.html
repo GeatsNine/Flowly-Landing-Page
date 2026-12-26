@@ -68,8 +68,8 @@
       </main>
     </div>
   </body>
-  <dialog open="" class="add-client-modal">
-    <button class="close-modal" type="button">
+  <dialog class="add-client-modal">
+    <button class="close-client-modal" type="button">
       <img
         src="./assets/icons/close-icon.png"
         alt=""
@@ -91,24 +91,23 @@
       <span id="emailError"></span>
 
       <label for="status">Status:</label>
-      <select>
-        <option>Lead</option>
-        <option>Active</option>
-        <option>Inactive</option>
-        <option>Completed</option>
+      <select id="status" name="status">
+        <option value="lead">Lead</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+        <option value="completed">Completed</option>
       </select>
 
-      <label for="date">Next appointment:</label>
-      <input id="date" name="date" type="date" placeholder="Select date and time">
-
-    </form>
-    <button type="submit" class="secondary nav-btn">
+      <label for="date-time">Next appointment:</label>
+      <input id="date-time" name="date" type="datetime-local" placeholder="Select date and time">
+      <button id="cancel-btn" type="button" class="secondary nav-btn">
         Cancel
       </button>
 
-    <button type="submit" class="primary nav-btn">
-      Add Client
-    </button>
+      <button id="add-client-btn" type="submit" class="primary nav-btn">
+        Add Client
+      </button>
+    </form>
   </dialog>
   <script src="dashboard-script.js"></script>
 </html>

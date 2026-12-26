@@ -193,16 +193,6 @@ body {
     background-color: var(--color-secondary-background);
 }
 
-.close-modal,
-.close-success-modal {
-    background: none;
-    border: none;
-
-    margin-left: auto;
-    display: flex;
-    cursor: pointer;
-}
-
 .add-client-modal h2 {
     font-size: 40px;
     color: var(--color-heading);
@@ -211,8 +201,7 @@ body {
 }
 
 .add-client-modal form {
-    margin-top: 28px;
-    margin-bottom: 28px;
+    margin-top: 40px;
 }
 
 .add-client-modal label {
@@ -250,6 +239,14 @@ body {
     margin-top: 20px;
 }
 
+.add-client-modal input.errorInput {
+    border: solid 2px red;
+}
+
+.add-client-modal button {
+    margin-right: 10px;
+}
+
 #nameError,
 #emailError {
     display: block;
@@ -259,10 +256,11 @@ body {
     color: red;
 }
 
-.add-client-modal input.errorInput {
-    border: solid 2px red;
-}
+.close-client-modal {
+    background: none;
+    border: none;
 
-.add-client-modal button {
-    margin-right: 10px;
+    margin-left: auto;
+    display: flex;
+    cursor: pointer;
 }
