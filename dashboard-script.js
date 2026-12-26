@@ -1,24 +1,28 @@
 // Flowly Dashboard Part 1
 const clients = [
     {
+        id: crypto.randomUUID(),
         name: "Alex Hormozi",
         email: "alexhormozi@yahoo.com",
         status: "Active",
         nextAppointment: "5pm"
     },
     {
+        id: crypto.randomUUID(),
         name: "Jackson Yew",
         email: "jacksonyew@gmail.com",
         status: "Completed",
         nextAppointment: "10am"
     },
     {
+        id: crypto.randomUUID(),
         name: "Reeve Yew",
         email: "reeveyew@gmail.com",
         status: "Inactive",
         nextAppointment: "none"
     },
     {
+        id: crypto.randomUUID(),
         name: "Cody Hong",
         email: "codyhong@gmail.com",
         status: "Lead",
@@ -73,6 +77,7 @@ form.addEventListener("submit", (e) => {
 
     if (validInputName && validInputEmail) {
         const newClient = {
+            id: crypto.randomUUID(),
             name,
             email,
             status,
