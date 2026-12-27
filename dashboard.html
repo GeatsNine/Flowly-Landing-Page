@@ -68,80 +68,80 @@
         </section>
       </main>
     </div>
-  </body>
-  <dialog class="add-client-modal modal">
-    <button class="close-client-modal" type="button" aria-label="Close modal">
-      <img
-        src="./assets/icons/close-icon.png"
-        alt=""
-        width="30"
-      />
-    </button>
-    <h2>Add new client</h2>
-    <p>Enter the details of your new client.</p>
-    <form>
-
-      <label for="name">Full name:</label>
-      <input id="name" name="name" type="text" placeholder="Enter client name">
-
-      <span id="nameError"></span>
-
-      <label for="email">Email address:</label>
-      <input id="email" name="email" type="email" placeholder="client@example.com">
-      
-      <span id="emailError"></span>
-
-      <label for="status">Status:</label>
-      <select id="status" name="status">
-        <option value="lead">Lead</option>
-        <option value="active">Active</option>
-        <option value="inactive">Inactive</option>
-        <option value="completed">Completed</option>
-      </select>
-
-      <label for="date-time">Next appointment:</label>
-      <input id="date-time" name="date" type="datetime-local">
-
-      <button id="cancel-btn" type="button" class="secondary nav-btn">
-        Cancel
-      </button>
-
-      <button id="add-client-btn" type="submit" class="primary nav-btn">
-        Add Client
-      </button>
-    </form>
-  </dialog>
-  <dialog class="success-add-client-modal modal">
-    <button class="close-success-add-client-modal" type="button" aria-label="Close modal">
-      <img
-        src="./assets/icons/close-icon.png"
-        alt=""
-        width="30"
-      />
-    </button>
-    <h2>Successfully adding new client!</h2>
-    <p>Thanks for adding up for the Flowly dashboard.</p>
-  </dialog>
-  <dialog class="delete-client-modal modal">
-    <div class="delete-icon-wrapper">
-      <img
-          src="./assets/icons/delete-icon.png"
+    <dialog class="client-modal modal">
+      <button class="close-client-modal" type="button" aria-label="Close modal">
+        <img
+          src="./assets/icons/close-icon.png"
           alt=""
-          width="40"
-      />
-    </div>
-    <h2>Delete client?</h2>
-    <p>Are you sure you want to delete <span class="delete-client-name"></span>? This action cannot be undone.</p>
-
-    <div class="btn-layout">
-      <button id="cancel-delete-btn" type="button" class="cancel btn">
-        Cancel
+          width="30"
+        />
       </button>
+      <h2 class="client-modal-title">Add new client</h2>
+      <p class="client-modal-description">Enter the details of your new client.</p>
+      <form>
 
-      <button id="delete-client-btn" type="button" class="delete btn">
-        Delete Client
+        <label for="name">Full name:</label>
+        <input id="name" name="name" type="text" placeholder="Enter client name">
+
+        <span id="nameError"></span>
+
+        <label for="email">Email address:</label>
+        <input id="email" name="email" type="email" placeholder="client@example.com">
+        
+        <span id="emailError"></span>
+
+        <label for="status">Status:</label>
+        <select id="status" name="status">
+          <option value="lead">Lead</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+          <option value="completed">Completed</option>
+        </select>
+
+        <label for="date-time">Next appointment:</label>
+        <input id="date-time" name="date" type="datetime-local">
+
+        <button id="cancel-btn" type="button" class="secondary nav-btn">
+          Cancel
+        </button>
+
+        <button id="client-submit-btn" type="submit" class="primary nav-btn">
+          Add Client
+        </button>
+      </form>
+    </dialog>
+    <dialog class="success-add-client-modal modal">
+      <button class="close-success-add-client-modal" type="button" aria-label="Close modal">
+        <img
+          src="./assets/icons/close-icon.png"
+          alt=""
+          width="30"
+        />
       </button>
-    </div>
-  </dialog>
-  <script src="dashboard-script.js"></script>
+      <h2>Successfully adding new client!</h2>
+      <p>Thanks for adding up for the Flowly dashboard.</p>
+    </dialog>
+    <dialog class="delete-client-modal modal">
+      <div class="delete-icon-wrapper">
+        <img
+            src="./assets/icons/delete-icon.png"
+            alt=""
+            width="40"
+        />
+      </div>
+      <h2>Delete client?</h2>
+      <p>Are you sure you want to delete <span class="delete-client-name"></span>? This action cannot be undone.</p>
+
+      <div class="btn-layout">
+        <button id="cancel-delete-btn" type="button" class="cancel btn">
+          Cancel
+        </button>
+
+        <button id="delete-client-btn" type="button" class="delete btn">
+          Delete Client
+        </button>
+      </div>
+    </dialog>
+    <script src="dashboard-script.js"></script>
+  </body>
 </html>

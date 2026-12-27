@@ -37,7 +37,7 @@ renderClients();
 const openClientModalBtn = document.getElementById("open-client-modal-btn");
 const closeClientModalIcon = document.querySelector(".close-client-modal");
 
-const clientModal = document.querySelector(".add-client-modal");
+const clientModal = document.querySelector(".client-modal");
 const cancelBtn = clientModal.querySelector("#cancel-btn");
 
 openClientModalBtn.addEventListener("click", () => {
@@ -142,12 +142,11 @@ function renderClients() {
         `;
 
         deleteBtn.type = "button";
-        deleteBtn.setAttribute("aria-label", "Delete client");
+        deleteBtn.setAttribute("aria-label", `Delete ${client.name}`);
         deleteBtn.classList.add("delete-btn");
 
         deleteBtn.addEventListener("click", () => {
             deleteClientId = client.id;
-            deleteBtn.setAttribute("aria-label", `Delete ${client.name}`);
             deleteClientName.textContent = client.name;
             deleteClientModal.showModal();
         });
