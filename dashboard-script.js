@@ -32,25 +32,11 @@ const clients = [
 
 const dashboardInfo = document.getElementById("dashboard-info");
 
-renderClients();
-
 const openClientModalBtn = document.getElementById("open-client-modal-btn");
 const closeClientModalIcon = document.querySelector(".close-client-modal");
 
 const clientModal = document.querySelector(".client-modal");
 const cancelBtn = clientModal.querySelector("#cancel-btn");
-
-openClientModalBtn.addEventListener("click", () => {
-    clientModal.showModal();
-});
-
-closeClientModalIcon.addEventListener("click", () => {
-    clientModal.close();
-});
-
-cancelBtn.addEventListener("click", () => {
-    clientModal.close();
-});
 
 const form = clientModal.querySelector("form");
 
@@ -64,6 +50,36 @@ const emailError = document.getElementById("emailError");
 
 const successAddClientModal = document.querySelector(".success-add-client-modal");
 const closeSuccessAddClientModal = document.querySelector(".close-success-add-client-modal");
+
+const deleteClientModal = document.querySelector(".delete-client-modal");
+const cancelDeleteBtn = document.getElementById("cancel-delete-btn");
+const deleteClientBtn = document.getElementById("delete-client-btn");
+const deleteClientName = document.querySelector(".delete-client-name");
+
+let deleteClientId = null;
+let modalMode = "add";
+let editClientId = null;
+
+openClientModalBtn.addEventListener("click", () => {
+    modalMode = "add";
+    editClientId = null;
+    console.log(modalMode, editClientId);
+    clientModal.showModal();
+});
+
+closeClientModalIcon.addEventListener("click", () => {
+    clientModal.close();
+});
+
+cancelBtn.addEventListener("click", () => {
+    clientModal.close();
+});
+
+clientModal.addEventListener("close", () => {
+    modalMode = "add";
+    editClientId = null;
+    console.log(modalMode, editClientId);
+});
 
 form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -96,13 +112,6 @@ form.addEventListener("submit", (e) => {
 closeSuccessAddClientModal.addEventListener("click", () => {
     successAddClientModal.close();
 });
-
-const deleteClientModal = document.querySelector(".delete-client-modal");
-const cancelDeleteBtn = document.getElementById("cancel-delete-btn");
-const deleteClientBtn = document.getElementById("delete-client-btn");
-const deleteClientName = document.querySelector(".delete-client-name");
-
-let deleteClientId = null;
 
 cancelDeleteBtn.addEventListener("click", () => {
     deleteClientModal.close();
@@ -164,7 +173,10 @@ function renderClients() {
         editBtn.classList.add("action-btn");
 
         editBtn.addEventListener("click", () => {
-            console.log(client.id, client.name);
+            modalMode = "edit";
+            editClientId = client.id;
+            console.log(modalMode, editClientId);
+            clientModal.showModal();
         });
 
         const actionBtnCell = document.createElement("td");
@@ -225,3 +237,5 @@ function checkEmailInput(email) {
         return true;
     }
 }
+
+renderClients();
