@@ -48,8 +48,8 @@ const dateTimeInput = document.getElementById("date-time");
 const nameError = document.getElementById("nameError");
 const emailError = document.getElementById("emailError");
 
-const successAddClientModal = document.querySelector(".success-add-client-modal");
-const closeSuccessAddClientModal = document.querySelector(".close-success-add-client-modal");
+const successClientModal = document.querySelector(".success-client-modal");
+const closeSuccessClientModal = document.querySelector(".close-success-client-modal");
 
 const deleteClientModal = document.querySelector(".delete-client-modal");
 const cancelDeleteBtn = document.getElementById("cancel-delete-btn");
@@ -99,31 +99,32 @@ form.addEventListener("submit", (e) => {
                 name,
                 email,
                 status,
-                nextAppointment: dateTime || "Not scheduled"
+                nextAppointment: dateTime
             }
             clients.push(newClient);
         } else if (modalMode === "edit") {
-            let idx = clients.findIndex((client) => client.id === editClientId);
+            const idx = clients.findIndex((client) => client.id === editClientId);
 
-            if (idx !== -1) {
-                clients[idx].name = name;
-                clients[idx].email = email;
-                clients[idx].status = status;
-                clients[idx].nextAppointment = dateTime;
+            if (idx === -1) {
+                return;
             }
+
+            clients[idx].name = name;
+            clients[idx].email = email;
+            clients[idx].status = status;
+            clients[idx].nextAppointment = dateTime;
         }
+
+        const completedMode = modalMode;
 
         renderClients();
         clientModal.close();
-
-        if (modalMode === "add") {
-            successAddClientModal.showModal();
-        }
+        showSuccessModal(completedMode);
     }
 });
 
-closeSuccessAddClientModal.addEventListener("click", () => {
-    successAddClientModal.close();
+closeSuccessClientModal.addEventListener("click", () => {
+    successClientModal.close();
 });
 
 cancelDeleteBtn.addEventListener("click", () => {
@@ -278,8 +279,6 @@ function prefillClientForm() {
         statusSelect.value = client.status;
         dateTimeInput.value = client.nextAppointment;
     }
-
-    return;
 }
 
 function resetClientModal() {
@@ -289,7 +288,23 @@ function resetClientModal() {
     nameInput.classList.remove("errorInput");
     emailInput.classList.remove("errorInput");
 
-    const completedMode = modalMode;
+    modalMode = "add";
+    editClientId = null;
+}
+
+const successClientTitle = document.querySelector(".success-client-title");
+const successClientDescription = document.querySelector(".success-client-description");
+
+function showSuccessModal(mode) {
+    if (mode === "add") {
+        successClientTitle.textContent = "Client added successfully!";
+        successClientDescription.textContent = "Your new client has been added to your client list.";
+    } else if (mode === "edit") {
+        successClientTitle.textContent = "Client updated successfully!";
+        successClientDescription.textContent = "Your client's information has been successfully updated.";
+    }
+
+    successClientModal.showModal();
 }
 
 renderClients();

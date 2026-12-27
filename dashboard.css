@@ -262,7 +262,7 @@ body {
 }
 
 .close-client-modal,
-.close-success-add-client-modal {
+.close-success-client-modal {
     background: none;
     border: none;
 
@@ -271,8 +271,8 @@ body {
     cursor: pointer;
 }
 
-.success-add-client-modal h2,
-.success-add-client-modal p {
+.success-client-modal h2,
+.success-client-modal p {
     margin-top: 20px;
     text-align: center;
 }
