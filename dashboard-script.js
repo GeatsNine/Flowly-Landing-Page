@@ -63,6 +63,7 @@ let editClientId = null;
 openClientModalBtn.addEventListener("click", () => {
     modalMode = "add";
     editClientId = null;
+    updateModalContent();
     console.log(modalMode, editClientId);
     clientModal.showModal();
 });
@@ -176,6 +177,7 @@ function renderClients() {
             modalMode = "edit";
             editClientId = client.id;
             console.log(modalMode, editClientId);
+            updateModalContent();
             clientModal.showModal();
         });
 
@@ -235,6 +237,22 @@ function checkEmailInput(email) {
         emailInput.classList.remove("errorInput");
         emailError.textContent = "";
         return true;
+    }
+}
+
+const clientModalTitle = document.querySelector(".client-modal-title");
+const clientModalDescription = document.querySelector(".client-modal-description");
+const clientSubmitBtn = document.getElementById("client-submit-btn");
+
+function updateModalContent() {
+    if (modalMode === "add") {
+        clientModalTitle.textContent = "Add new client";
+        clientModalDescription.textContent = "Enter the details of your new client.";
+        clientSubmitBtn.textContent = "Add Client";
+    } else if (modalMode === "edit") {
+        clientModalTitle.textContent = "Edit client";
+        clientModalDescription.textContent = "Update the details of your existing client.";
+        clientSubmitBtn.textContent = "Save Changes";
     }
 }
 
