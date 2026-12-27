@@ -143,7 +143,7 @@ function renderClients() {
 
         deleteBtn.type = "button";
         deleteBtn.setAttribute("aria-label", `Delete ${client.name}`);
-        deleteBtn.classList.add("delete-btn");
+        deleteBtn.classList.add("action-btn");
 
         deleteBtn.addEventListener("click", () => {
             deleteClientId = client.id;
@@ -151,8 +151,25 @@ function renderClients() {
             deleteClientModal.showModal();
         });
 
-        const deleteBtnCell = document.createElement("td");
-        deleteBtnCell.appendChild(deleteBtn)
+        // const deleteBtnCell = document.createElement("td");
+        // deleteBtnCell.appendChild(deleteBtn);
+
+        const editBtn = document.createElement("button");
+        editBtn.innerHTML = `
+            <img src="./assets/icons/edit-icon.png" alt="" width="20">
+        `;
+
+        editBtn.type = "button";
+        editBtn.setAttribute("aria-label", `Edit ${client.name}`);
+        editBtn.classList.add("action-btn");
+
+        editBtn.addEventListener("click", () => {
+            console.log(client.id, client.name);
+        });
+
+        const actionBtnCell = document.createElement("td");
+        actionBtnCell.classList.add("action-cell");
+        actionBtnCell.append(editBtn, deleteBtn);
 
         if (status === "active") {
             statusBadge.classList.add("status-active");
@@ -170,7 +187,7 @@ function renderClients() {
         const dataAppointment = document.createElement("td");
         dataAppointment.textContent = client.nextAppointment;
 
-        row.append(dataName, dataEmail, dataStatus, dataAppointment, deleteBtnCell);
+        row.append(dataName, dataEmail, dataStatus, dataAppointment, actionBtnCell);
 
         dashboardInfo.appendChild(row);
     });

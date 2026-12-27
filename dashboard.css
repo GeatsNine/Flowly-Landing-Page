@@ -277,11 +277,16 @@ body {
     text-align: center;
 }
 
-.delete-btn {
+.action-btn {
     background: none;
     border: none;
 
     cursor: pointer;
+}
+
+.action-cell {
+    display: flex;
+    gap: 12px;
 }
 
 .delete-client-modal.modal {
