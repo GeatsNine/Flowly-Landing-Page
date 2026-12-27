@@ -97,6 +97,26 @@ closeSuccessAddClientModal.addEventListener("click", () => {
     successAddClientModal.close();
 });
 
+const deleteClientModal = document.querySelector(".delete-client-modal");
+const cancelDeleteBtn = document.getElementById("cancel-delete-btn");
+const deleteClientBtn = document.getElementById("delete-client-btn");
+const deleteClientName = document.querySelector(".delete-client-name");
+
+let deleteClientId = null;
+
+cancelDeleteBtn.addEventListener("click", () => {
+    deleteClientModal.close();
+});
+
+deleteClientBtn.addEventListener("click", () => {
+    if (deleteClientId !== null) deleteClient(deleteClientId);
+    deleteClientModal.close();
+});
+
+deleteClientModal.addEventListener("close", () => {
+    deleteClientId = null;
+});
+
 function renderClients() {
     dashboardInfo.innerHTML = "";
 
@@ -126,7 +146,10 @@ function renderClients() {
         deleteBtn.classList.add("delete-btn");
 
         deleteBtn.addEventListener("click", () => {
-            deleteClient(client.id);
+            deleteClientId = client.id;
+            deleteBtn.setAttribute("aria-label", `Delete ${client.name}`);
+            deleteClientName.textContent = client.name;
+            deleteClientModal.showModal();
         });
 
         const deleteBtnCell = document.createElement("td");

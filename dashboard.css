@@ -300,7 +300,7 @@ body {
     margin-top: 12px;
     margin-bottom: 32px;
 
-    max-width: 70%;
+    max-width: 80%;
     margin-inline: auto;
 }
 
@@ -347,4 +347,8 @@ body {
 .btn-layout {
     display: flex;
     gap: 16px;
+}
+
+.delete-client-name {
+    font-weight: bold;
 }
