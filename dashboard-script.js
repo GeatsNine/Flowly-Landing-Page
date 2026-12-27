@@ -95,19 +95,33 @@ form.addEventListener("submit", (e) => {
     const validInputEmail = checkEmailInput(email);
 
     if (validInputName && validInputEmail) {
-        const newClient = {
-            id: crypto.randomUUID(),
-            name,
-            email,
-            status,
-            nextAppointment: dateTime || "Not scheduled"
+        if (modalMode === "add") {
+            const newClient = {
+                id: crypto.randomUUID(),
+                name,
+                email,
+                status,
+                nextAppointment: dateTime || "Not scheduled"
+            }
+            clients.push(newClient);
+        } else if (modalMode === "edit") {
+            let editClientIdx = clients.findIndex((client) => client.id === editClientId);
+
+            if (idx !== -1) {
+                clients[editClientIdx].name = name;
+                clients[editClientIdx].email = email;
+                clients[editClientIdx].status = status;
+                clients[editClientIdx].nextAppointment = dateTime;
+            }
         }
-        clients.push(newClient);
-        // console.log(clients);
+
         renderClients();
         form.reset();
         clientModal.close();
-        successAddClientModal.showModal();
+
+        if (modalMode === "add") {
+            successAddClientModal.showModal();
+        }
     }
 });
 
