@@ -78,9 +78,7 @@ cancelBtn.addEventListener("click", () => {
 });
 
 clientModal.addEventListener("close", () => {
-    modalMode = "add";
-    editClientId = null;
-    console.log(modalMode, editClientId);
+    resetClientModal();
 });
 
 form.addEventListener("submit", (e) => {
@@ -105,18 +103,17 @@ form.addEventListener("submit", (e) => {
             }
             clients.push(newClient);
         } else if (modalMode === "edit") {
-            let editClientIdx = clients.findIndex((client) => client.id === editClientId);
+            let idx = clients.findIndex((client) => client.id === editClientId);
 
             if (idx !== -1) {
-                clients[editClientIdx].name = name;
-                clients[editClientIdx].email = email;
-                clients[editClientIdx].status = status;
-                clients[editClientIdx].nextAppointment = dateTime;
+                clients[idx].name = name;
+                clients[idx].email = email;
+                clients[idx].status = status;
+                clients[idx].nextAppointment = dateTime;
             }
         }
 
         renderClients();
-        form.reset();
         clientModal.close();
 
         if (modalMode === "add") {
@@ -283,6 +280,16 @@ function prefillClientForm() {
     }
 
     return;
+}
+
+function resetClientModal() {
+    form.reset();
+    nameError.textContent = "";
+    emailError.textContent = "";
+    nameInput.classList.remove("errorInput");
+    emailInput.classList.remove("errorInput");
+
+    const completedMode = modalMode;
 }
 
 renderClients();
