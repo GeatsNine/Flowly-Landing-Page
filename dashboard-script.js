@@ -125,8 +125,7 @@ function renderClients() {
         deleteBtn.classList.add("delete-btn");
 
         deleteBtn.addEventListener("click", () => {
-            console.log(client.name);
-            console.log(client.id);
+            deleteClient(client.id);
         });
 
         const deleteBtnCell = document.createElement("td");
@@ -152,6 +151,15 @@ function renderClients() {
 
         dashboardInfo.appendChild(row);
     });
+}
+
+function deleteClient(id) {
+    const idx = clients.findIndex(client => client.id === id);
+
+    if (idx !== -1) {
+        clients.splice(idx, 1);
+        renderClients();
+    }
 }
 
 function checkNameInput(name) {
