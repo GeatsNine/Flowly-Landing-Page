@@ -4,29 +4,29 @@ const clients = [
         id: crypto.randomUUID(),
         name: "Alex Hormozi",
         email: "alexhormozi@yahoo.com",
-        status: "Active",
-        nextAppointment: "5pm"
+        status: "active",
+        nextAppointment: "2020-01-05T17:00"
     },
     {
         id: crypto.randomUUID(),
         name: "Jackson Yew",
         email: "jacksonyew@gmail.com",
-        status: "Completed",
-        nextAppointment: "10am"
+        status: "completed",
+        nextAppointment: "2025-01-05T17:00"
     },
     {
         id: crypto.randomUUID(),
         name: "Reeve Yew",
         email: "reeveyew@gmail.com",
-        status: "Inactive",
-        nextAppointment: "none"
+        status: "inactive",
+        nextAppointment: ""
     },
     {
         id: crypto.randomUUID(),
         name: "Cody Hong",
         email: "codyhong@gmail.com",
-        status: "Lead",
-        nextAppointment: "11pm"
+        status: "lead",
+        nextAppointment: "2026-01-05T17:00"
     },
 ]
 
@@ -63,6 +63,7 @@ let editClientId = null;
 openClientModalBtn.addEventListener("click", () => {
     modalMode = "add";
     editClientId = null;
+    form.reset();
     updateModalContent();
     console.log(modalMode, editClientId);
     clientModal.showModal();
@@ -146,6 +147,22 @@ function renderClients() {
 
         const status = client.status.toLowerCase();
 
+        if (status === "active") {
+            statusBadge.classList.add("status-active");
+        } else if (status === "inactive") {
+            statusBadge.classList.add("status-inactive");
+        } else if (status === "lead") {
+            statusBadge.classList.add("status-lead");
+        } else if (status === "completed") {
+            statusBadge.classList.add("status-completed");
+        }
+
+        const dataStatus = document.createElement("td");
+        dataStatus.appendChild(statusBadge);
+
+        const dataAppointment = document.createElement("td");
+        dataAppointment.textContent = client.nextAppointment || "Not scheduled";
+
         const deleteBtn = document.createElement("button");
         deleteBtn.innerHTML = `
             <img src="./assets/icons/delete-icon.png" alt="" width="20">
@@ -178,28 +195,13 @@ function renderClients() {
             editClientId = client.id;
             console.log(modalMode, editClientId);
             updateModalContent();
+            prefillClientForm();
             clientModal.showModal();
         });
 
         const actionBtnCell = document.createElement("td");
         actionBtnCell.classList.add("action-cell");
         actionBtnCell.append(editBtn, deleteBtn);
-
-        if (status === "active") {
-            statusBadge.classList.add("status-active");
-        } else if (status === "inactive") {
-            statusBadge.classList.add("status-inactive");
-        } else if (status === "lead") {
-            statusBadge.classList.add("status-lead");
-        } else if (status === "completed") {
-            statusBadge.classList.add("status-completed");
-        }
-
-        const dataStatus = document.createElement("td");
-        dataStatus.appendChild(statusBadge);
-
-        const dataAppointment = document.createElement("td");
-        dataAppointment.textContent = client.nextAppointment;
 
         row.append(dataName, dataEmail, dataStatus, dataAppointment, actionBtnCell);
 
@@ -254,6 +256,19 @@ function updateModalContent() {
         clientModalDescription.textContent = "Update the details of your existing client.";
         clientSubmitBtn.textContent = "Save Changes";
     }
+}
+
+function prefillClientForm() {
+    const client = clients.find((client) => client.id === editClientId);
+
+    if (client) {
+        nameInput.value = client.name;
+        emailInput.value = client.email;
+        statusSelect.value = client.status;
+        dateTimeInput.value = client.nextAppointment;
+    }
+
+    return;
 }
 
 renderClients();
