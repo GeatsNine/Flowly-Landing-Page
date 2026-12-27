@@ -36,8 +36,9 @@ renderClients();
 
 const openClientModalBtn = document.getElementById("open-client-modal-btn");
 const closeClientModalIcon = document.querySelector(".close-client-modal");
-const cancelBtn = document.getElementById("cancel-btn");
+
 const clientModal = document.querySelector(".add-client-modal");
+const cancelBtn = clientModal.querySelector("#cancel-btn");
 
 openClientModalBtn.addEventListener("click", () => {
     clientModal.showModal();

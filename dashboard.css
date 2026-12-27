@@ -180,8 +180,7 @@ body {
 }
 
 .clients-section-row-one p,
-.add-client-modal p,
-.success-add-client-modal p {
+.modal p {
     color: var(--color-text-muted);
     margin-top: 8px;
 }
@@ -190,8 +189,7 @@ body {
     font-weight: bold;
 }
 
-.add-client-modal,
-.success-add-client-modal {
+.modal {
     width: min(800px, calc(100% - 40px));
     border: solid 1px var(--color-border);
     border-radius: 10px;
@@ -202,8 +200,7 @@ body {
     background-color: var(--color-secondary-background);
 }
 
-.add-client-modal h2,
-.success-add-client-modal h2 {
+.modal h2{
     font-size: 40px;
     color: var(--color-heading);
 }
@@ -285,4 +282,69 @@ body {
     border: none;
 
     cursor: pointer;
+}
+
+.delete-client-modal.modal {
+    width: min(560px, calc(100% - 40px));;
+}
+
+.delete-client-modal {
+    text-align: center;
+}
+
+.delete-client-modal h2 {
+    margin-top: 24px;
+}
+
+.delete-client-modal p {
+    margin-top: 12px;
+    margin-bottom: 32px;
+
+    max-width: 70%;
+    margin-inline: auto;
+}
+
+.delete-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    background-color: #FEE2E2;
+    border-radius: 50%;
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.delete-client-modal button {
+    border-radius: 40px;
+    font-weight: bold;
+
+    flex: 1;
+}
+
+.delete {
+    background-color: red;
+    color: var(--color-surface);
+}
+
+.delete:hover {
+    background-color: var(--color-surface);
+    border: 2px solid red;
+    color: red;
+}
+
+.cancel {
+    border: 2px solid var(--color-text-muted);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+}
+
+.cancel:hover {
+    background-color: var(--color-secondary-background);
+}
+
+.btn-layout {
+    display: flex;
+    gap: 16px;
 }

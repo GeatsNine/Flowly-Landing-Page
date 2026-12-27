@@ -69,7 +69,7 @@
       </main>
     </div>
   </body>
-  <dialog class="add-client-modal">
+  <dialog class="add-client-modal modal">
     <button class="close-client-modal" type="button" aria-label="Close modal">
       <img
         src="./assets/icons/close-icon.png"
@@ -111,7 +111,7 @@
       </button>
     </form>
   </dialog>
-  <dialog class="success-add-client-modal">
+  <dialog class="success-add-client-modal modal">
     <button class="close-success-add-client-modal" type="button" aria-label="Close modal">
       <img
         src="./assets/icons/close-icon.png"
@@ -121,6 +121,27 @@
     </button>
     <h2>Successfully adding new client!</h2>
     <p>Thanks for adding up for the Flowly dashboard.</p>
+  </dialog>
+  <dialog class="delete-client-modal modal">
+    <div class="delete-icon-wrapper">
+      <img
+          src="./assets/icons/delete-icon.png"
+          alt=""
+          width="40"
+      />
+    </div>
+    <h2>Delete client?</h2>
+    <p>Are you sure you want to delete Alex? This action cannot be undone.</p>
+
+    <div class="btn-layout">
+      <button id="cancel-delete-btn" type="button" class="cancel btn">
+        Cancel
+      </button>
+
+      <button id="delete-client-btn" type="button" class="delete btn">
+        Delete Client
+      </button>
+    </div>
   </dialog>
   <script src="dashboard-script.js"></script>
 </html>
