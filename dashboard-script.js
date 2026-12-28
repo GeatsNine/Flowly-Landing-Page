@@ -311,26 +311,24 @@ const clientSearch = document.getElementById("client-search");
 
 clientSearch.addEventListener("input", filterClients);
 
-function filterClients() {
-    const searchInput = clientSearch.value.trim().toLowerCase();
-    const filteredClients = clients.filter((client) => 
-        client.name.toLowerCase().includes(searchInput) || 
-        client.email.toLowerCase().includes(searchInput));
-
-    renderClients(filteredClients);
-}
-
 const clientStatusFilter = document.getElementById("client-status-filter");
 
-clientStatusFilter.addEventListener("change", filterClientsByStatus);
+clientStatusFilter.addEventListener("change", filterClients);
 
-function filterClientsByStatus() {
+function filterClients() {
+    const searchInput = clientSearch.value.trim().toLowerCase();
+
     const selectedStatus = clientStatusFilter.value;
 
-    const filteredClients = clients.filter(
-        (client) => selectedStatus === "all" ||
-                    client.status === selectedStatus
-    );
+    const filteredClients = clients.filter((client) => {
+        const matchesSearch = client.name.toLowerCase().includes(searchInput) || 
+            client.email.toLowerCase().includes(searchInput);
+
+        const matchesStatus = selectedStatus === "all" || 
+            client.status === selectedStatus;
+
+        return matchesSearch && matchesStatus;
+    });
 
     renderClients(filteredClients);
 }
