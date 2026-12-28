@@ -117,7 +117,7 @@ form.addEventListener("submit", (e) => {
 
         const completedMode = modalMode;
 
-        renderClients();
+        renderClients(clients);
         clientModal.close();
         showSuccessModal(completedMode);
     }
@@ -140,10 +140,10 @@ deleteClientModal.addEventListener("close", () => {
     deleteClientId = null;
 });
 
-function renderClients() {
+function renderClients(filteredClients) {
     dashboardInfo.innerHTML = "";
 
-    clients.forEach((client) => {
+    filteredClients.forEach((client) => {
         const row = document.createElement("tr");
 
         const dataName = document.createElement("td");
@@ -226,7 +226,7 @@ function deleteClient(id) {
 
     if (idx !== -1) {
         clients.splice(idx, 1);
-        renderClients();
+        renderClients(clients);
     }
 }
 
@@ -307,4 +307,4 @@ function showSuccessModal(mode) {
     successClientModal.showModal();
 }
 
-renderClients();
+renderClients(clients);
