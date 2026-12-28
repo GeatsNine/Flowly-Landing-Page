@@ -320,4 +320,19 @@ function filterClients() {
     renderClients(filteredClients);
 }
 
+const clientStatusFilter = document.getElementById("client-status-filter");
+
+clientStatusFilter.addEventListener("change", filterClientsByStatus);
+
+function filterClientsByStatus() {
+    const selectedStatus = clientStatusFilter.value;
+
+    const filteredClients = clients.filter(
+        (client) => selectedStatus === "all" ||
+                    client.status === selectedStatus
+    );
+
+    renderClients(filteredClients);
+}
+
 renderClients(clients);
