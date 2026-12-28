@@ -307,4 +307,17 @@ function showSuccessModal(mode) {
     successClientModal.showModal();
 }
 
+const clientSearch = document.getElementById("client-search");
+
+clientSearch.addEventListener("input", filterClients);
+
+function filterClients() {
+    const searchInput = clientSearch.value.trim().toLowerCase();
+    const filteredClients = clients.filter((client) => 
+        client.name.toLowerCase().includes(searchInput) || 
+        client.email.toLowerCase().includes(searchInput));
+
+    renderClients(filteredClients);
+}
+
 renderClients(clients);
