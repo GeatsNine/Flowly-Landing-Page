@@ -56,6 +56,17 @@ const cancelDeleteBtn = document.getElementById("cancel-delete-btn");
 const deleteClientBtn = document.getElementById("delete-client-btn");
 const deleteClientName = document.querySelector(".delete-client-name");
 
+const clientModalTitle = document.querySelector(".client-modal-title");
+const clientModalDescription = document.querySelector(".client-modal-description");
+const clientSubmitBtn = document.getElementById("client-submit-btn");
+
+const successClientTitle = document.querySelector(".success-client-title");
+const successClientDescription = document.querySelector(".success-client-description");
+
+const clientSearch = document.getElementById("client-search");
+const clientStatusFilter = document.getElementById("client-status-filter");
+const resetFiltersBtn = document.getElementById("reset-filters-btn");
+
 const clientCountText = document.getElementById("client-count");
 
 let deleteClientId = null;
@@ -67,7 +78,6 @@ openClientModalBtn.addEventListener("click", () => {
     editClientId = null;
     form.reset();
     updateModalContent();
-    console.log(modalMode, editClientId);
     clientModal.showModal();
 });
 
@@ -119,7 +129,7 @@ form.addEventListener("submit", (e) => {
 
         const completedMode = modalMode;
 
-        renderClients(clients);
+        filterClients();
         clientModal.close();
         showSuccessModal(completedMode);
     }
@@ -140,6 +150,17 @@ deleteClientBtn.addEventListener("click", () => {
 
 deleteClientModal.addEventListener("close", () => {
     deleteClientId = null;
+});
+
+clientSearch.addEventListener("input", filterClients);
+
+clientStatusFilter.addEventListener("change", filterClients);
+
+resetFiltersBtn.addEventListener("click", () => {
+    clientSearch.value = "";
+    clientStatusFilter.value = "all";
+
+    filterClients();
 });
 
 function renderClients(filteredClients) {
@@ -217,9 +238,6 @@ function renderClients(filteredClients) {
             deleteClientModal.showModal();
         });
 
-        // const deleteBtnCell = document.createElement("td");
-        // deleteBtnCell.appendChild(deleteBtn);
-
         const editBtn = document.createElement("button");
         editBtn.innerHTML = `
             <img src="./assets/icons/edit-icon.png" alt="" width="20">
@@ -232,7 +250,6 @@ function renderClients(filteredClients) {
         editBtn.addEventListener("click", () => {
             modalMode = "edit";
             editClientId = client.id;
-            console.log(modalMode, editClientId);
             updateModalContent();
             prefillClientForm();
             clientModal.showModal();
@@ -253,7 +270,7 @@ function deleteClient(id) {
 
     if (idx !== -1) {
         clients.splice(idx, 1);
-        renderClients(clients);
+        filterClients()
     }
 }
 
@@ -280,10 +297,6 @@ function checkEmailInput(email) {
         return true;
     }
 }
-
-const clientModalTitle = document.querySelector(".client-modal-title");
-const clientModalDescription = document.querySelector(".client-modal-description");
-const clientSubmitBtn = document.getElementById("client-submit-btn");
 
 function updateModalContent() {
     if (modalMode === "add") {
@@ -319,9 +332,6 @@ function resetClientModal() {
     editClientId = null;
 }
 
-const successClientTitle = document.querySelector(".success-client-title");
-const successClientDescription = document.querySelector(".success-client-description");
-
 function showSuccessModal(mode) {
     if (mode === "add") {
         successClientTitle.textContent = "Client added successfully!";
@@ -333,14 +343,6 @@ function showSuccessModal(mode) {
 
     successClientModal.showModal();
 }
-
-const clientSearch = document.getElementById("client-search");
-
-clientSearch.addEventListener("input", filterClients);
-
-const clientStatusFilter = document.getElementById("client-status-filter");
-
-clientStatusFilter.addEventListener("change", filterClients);
 
 function filterClients() {
     const searchInput = clientSearch.value.trim().toLowerCase();
@@ -360,14 +362,4 @@ function filterClients() {
     renderClients(filteredClients);
 }
 
-const resetFiltersBtn = document.getElementById("reset-filters-btn");
-
-resetFiltersBtn.addEventListener("click", () => {
-    clientSearch.value = "";
-    clientStatusFilter.value = "all";
-
-    filterClients();
-});
-
-
-renderClients(clients);
+filterClients();
