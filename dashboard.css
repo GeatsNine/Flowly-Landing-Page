@@ -418,3 +418,10 @@ body {
     font-size: 16px;
     color: var(--color-text-muted);
 }
+
+#client-count {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    margin-bottom: 12px;
+}

@@ -56,6 +56,8 @@ const cancelDeleteBtn = document.getElementById("cancel-delete-btn");
 const deleteClientBtn = document.getElementById("delete-client-btn");
 const deleteClientName = document.querySelector(".delete-client-name");
 
+const clientCountText = document.getElementById("client-count");
+
 let deleteClientId = null;
 let modalMode = "add";
 let editClientId = null;
@@ -142,6 +144,8 @@ deleteClientModal.addEventListener("close", () => {
 
 function renderClients(filteredClients) {
     dashboardInfo.innerHTML = "";
+
+    clientCountText.textContent = `Showing ${filteredClients.length} of ${clients.length} clients`;
 
     if (filteredClients.length === 0) {
         const row = document.createElement("tr");
@@ -355,5 +359,15 @@ function filterClients() {
 
     renderClients(filteredClients);
 }
+
+const resetFiltersBtn = document.getElementById("reset-filters-btn");
+
+resetFiltersBtn.addEventListener("click", () => {
+    clientSearch.value = "";
+    clientStatusFilter.value = "all";
+
+    filterClients();
+});
+
 
 renderClients(clients);
