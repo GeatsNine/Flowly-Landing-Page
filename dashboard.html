@@ -51,6 +51,20 @@
               + Add Client
             </button>
           </div>
+          
+          <div class="client-filter-bar">
+            <input id="client-search" type="search" placeholder="Search clients.." aria-label="Search clients">
+            <select id="client-status-filter" name="client-status-filter" aria-label="Filter clients by status">
+              <option value="all">All statuses</option>
+              <option value="lead">Lead</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="completed">Completed</option>
+            </select>
+            <button id="reset-filters-btn" class="action-btn" type="button">
+              Reset
+            </button>
+          </div>
           <table class="dashboard-table">
             <thead>
               <tr>

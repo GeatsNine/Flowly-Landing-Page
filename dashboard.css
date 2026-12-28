@@ -233,7 +233,9 @@ body {
 }
 
 .client-modal input:focus,
-.client-modal select:focus {
+.client-modal select:focus,
+#client-search:focus,
+#client-status-filter:focus {
     border: solid 2px var(--color-primary);
 }
 
@@ -358,5 +360,45 @@ body {
 }
 
 .delete-client-name {
+    font-weight: bold;
+}
+
+.client-filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 4px;
+
+    margin-bottom: 20px;
+}
+
+#client-search {
+    flex: 1;
+    min-width: 0;
+}
+
+#client-status-filter {
+    width: 180px;
+}
+
+#client-search,
+#client-status-filter {
+    height: 48px;
+
+    padding: 0 16px;
+    font-size: 16px;
+    box-sizing: border-box;
+
+    border-radius: 5px;
+    outline: none;
+    border: 1px solid var(--color-border);
+}
+
+#reset-filters-btn {
+    flex-shrink: 0;
+
+    font-size: 18px;
+    color: var(--color-primary);
     font-weight: bold;
 }
