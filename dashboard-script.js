@@ -143,6 +143,29 @@ deleteClientModal.addEventListener("close", () => {
 function renderClients(filteredClients) {
     dashboardInfo.innerHTML = "";
 
+    if (filteredClients.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        const noFoundHeadline = document.createElement("h2");
+        const noFoundDescription = document.createElement("p");
+
+        if (clients.length === 0) {
+            noFoundHeadline.textContent = "No clients yet"
+            noFoundDescription.textContent = "Add your first client to get started."
+        } else {
+            noFoundHeadline.textContent = "No clients found"
+            noFoundDescription.textContent = "Try a different search or status filter."
+        }
+        
+        cell.colSpan = 5;
+        cell.classList.add("empty-state");
+        cell.append(noFoundHeadline, noFoundDescription);
+
+        row.appendChild(cell);
+        dashboardInfo.appendChild(row);
+        return;
+    }
+
     filteredClients.forEach((client) => {
         const row = document.createElement("tr");
 

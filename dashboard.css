@@ -402,3 +402,19 @@ body {
     color: var(--color-primary);
     font-weight: bold;
 }
+
+.dashboard-table .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-state h2 {
+    font-size: 24px;
+    color: var(--color-heading);
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    font-size: 16px;
+    color: var(--color-text-muted);
+}
