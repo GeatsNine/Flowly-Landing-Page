@@ -69,22 +69,10 @@ const resetFiltersBtn = document.getElementById("reset-filters-btn");
 
 const clientCountText = document.getElementById("client-count");
 
-const totalClients = clients.length;
-const activeClients = clients.filter(client => client.status === "active").length;
-const leadClients = clients.filter(client => client.status === "lead").length;
-const completedClients = clients.filter(client => client.status === "completed").length;
-
 const totalClientsText = document.getElementById("total-clients");
-totalClientsText.textContent = totalClients;
-
 const activeClientsText = document.getElementById("active-clients");
-activeClientsText.textContent = activeClients;
-
 const leadClientsText = document.getElementById("lead-clients");
-leadClientsText.textContent = leadClients;
-
 const completedClientsText = document.getElementById("completed-clients");
-completedClientsText.textContent = completedClients;
 
 let deleteClientId = null;
 let modalMode = "add";
@@ -147,6 +135,7 @@ form.addEventListener("submit", (e) => {
         const completedMode = modalMode;
 
         filterClients();
+        updateClientStats();
         clientModal.close();
         showSuccessModal(completedMode);
     }
@@ -287,7 +276,8 @@ function deleteClient(id) {
 
     if (idx !== -1) {
         clients.splice(idx, 1);
-        filterClients()
+        filterClients();
+        updateClientStats();
     }
 }
 
@@ -379,4 +369,17 @@ function filterClients() {
     renderClients(filteredClients);
 }
 
+function updateClientStats() {
+    const totalClients = clients.length;
+    const activeClients = clients.filter(client => client.status === "active").length;
+    const leadClients = clients.filter(client => client.status === "lead").length;
+    const completedClients = clients.filter(client => client.status === "completed").length;
+
+    totalClientsText.textContent = totalClients;
+    activeClientsText.textContent = activeClients;
+    leadClientsText.textContent = leadClients;
+    completedClientsText.textContent = completedClients;
+}
+
 filterClients();
+updateClientStats();
