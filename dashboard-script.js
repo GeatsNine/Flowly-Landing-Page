@@ -1,5 +1,5 @@
 // Flowly Dashboard Part 1
-const clients = [
+const defaultClients = [
     {
         id: crypto.randomUUID(),
         name: "Alex Hormozi",
@@ -29,6 +29,8 @@ const clients = [
         nextAppointment: "2026-01-05T17:00"
     },
 ]
+
+const clients = loadClients();
 
 const dashboardInfo = document.getElementById("dashboard-info");
 
@@ -136,6 +138,7 @@ form.addEventListener("submit", (e) => {
 
         filterClients();
         updateClientStats();
+        saveClients();
         clientModal.close();
         showSuccessModal(completedMode);
     }
@@ -278,6 +281,7 @@ function deleteClient(id) {
         clients.splice(idx, 1);
         filterClients();
         updateClientStats();
+        saveClients();
     }
 }
 
@@ -379,6 +383,22 @@ function updateClientStats() {
     activeClientsText.textContent = activeClients;
     leadClientsText.textContent = leadClients;
     completedClientsText.textContent = completedClients;
+}
+
+function saveClients() {
+    localStorage.setItem("clients", JSON.stringify(clients));
+}
+
+function loadClients() {
+    const clients = localStorage.getItem("clients");
+
+    const savedClients = JSON.parse(clients);
+
+    if (savedClients === null) {
+        return defaultClients;
+    }
+
+    return savedClients;
 }
 
 filterClients();
