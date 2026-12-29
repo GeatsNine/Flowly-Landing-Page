@@ -138,9 +138,14 @@ form.addEventListener("submit", (e) => {
 
         filterClients();
         updateClientStats();
-        saveClients();
+        const isSaved = saveClients();
         clientModal.close();
-        showSuccessModal(completedMode);
+        
+        if (!isSaved) {
+            alert("Changes could not be saved permanently. They may be lost when you refresh the page.");
+        } else {
+            showSuccessModal(completedMode);
+        }
     }
 });
 
@@ -281,7 +286,12 @@ function deleteClient(id) {
         clients.splice(idx, 1);
         filterClients();
         updateClientStats();
-        saveClients();
+
+        const isSaved = saveClients();
+
+        if (!isSaved) {
+            alert("Changes could not be saved permanently. They may be lost when you refresh the page.");
+        }
     }
 }
 
@@ -386,19 +396,56 @@ function updateClientStats() {
 }
 
 function saveClients() {
-    localStorage.setItem("clients", JSON.stringify(clients));
+    try {        
+        if (clients.every(client => isValidClient(client))) {
+            localStorage.setItem("clients", JSON.stringify(clients));
+            return true;
+        }
+    } catch (error) {
+        console.error("Failed to save clients:", error);
+    }
+
+    return false;
 }
 
 function loadClients() {
-    const clients = localStorage.getItem("clients");
+    try {
+        const storedData = localStorage.getItem("clients");
+        const savedClients = JSON.parse(storedData);
 
-    const savedClients = JSON.parse(clients);
-
-    if (savedClients === null) {
-        return defaultClients;
+        if (Array.isArray(savedClients) && savedClients.every(client => isValidClient(client))) {
+            return savedClients;
+        }
+    } catch (error) {
+        console.error("Failed to load clients:", error);
     }
 
-    return savedClients;
+    return defaultClients;
+}
+
+function isValidClient(client) {
+    if (
+        typeof client !== "object" ||
+        client === null ||
+        Array.isArray(client)
+    ) {
+        return false;
+    }
+
+    const allowedStatuses = [
+        "active",
+        "inactive",
+        "lead",
+        "completed"
+    ];
+
+    const validClientId = typeof client.id === "string";
+    const validClientName = typeof client.name === "string";
+    const validClientEmail = typeof client.email === "string";
+    const validClientStatus = allowedStatuses.includes(client.status)
+    const validClientNextAppointment = typeof client.nextAppointment === "string";
+
+    return validClientId && validClientName && validClientEmail && validClientStatus && validClientNextAppointment;
 }
 
 filterClients();
