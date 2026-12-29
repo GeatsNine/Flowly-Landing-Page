@@ -51,7 +51,52 @@
               + Add Client
             </button>
           </div>
-          
+          <div class="client-stats">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <img 
+                  src="./assets/icons/users.png"
+                  width="32"
+                  alt=""
+                >
+              </div>
+              <h2 id="total-clients" class="stat-value"></h2>
+              <p class="stat-label">Total clients</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-active">
+                <img 
+                  src="./assets/icons/user-check.png"
+                  width="32"
+                  alt=""
+                >
+              </div>
+              <h2 id="active-clients" class="stat-value"></h2>
+              <p class="stat-label">Active clients</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-lead">
+                <img 
+                  src="./assets/icons/user-plus.png"
+                  width="32"
+                  alt=""
+                >
+              </div>
+              <h2 id="lead-clients" class="stat-value"></h2>
+              <p class="stat-label">Leads</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <img 
+                  src="./assets/icons/circle-check.png"
+                  width="32"
+                  alt=""
+                >
+              </div>
+              <h2 id="completed-clients" class="stat-value"></h2>
+              <p class="stat-label">Completed</label>
+            </div>
+          </div>
           <div class="client-filter-bar">
             <input id="client-search" type="search" placeholder="Search clients.." aria-label="Search clients">
             <select id="client-status-filter" name="client-status-filter" aria-label="Filter clients by status">
