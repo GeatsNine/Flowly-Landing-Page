@@ -76,6 +76,8 @@ const activeClientsText = document.getElementById("active-clients");
 const leadClientsText = document.getElementById("lead-clients");
 const completedClientsText = document.getElementById("completed-clients");
 
+const importClientsBtn = document.getElementById("import-clients-btn");
+
 let deleteClientId = null;
 let modalMode = "add";
 let editClientId = null;
@@ -175,6 +177,35 @@ resetFiltersBtn.addEventListener("click", () => {
     clientStatusFilter.value = "all";
 
     filterClients();
+});
+
+importClientsBtn.addEventListener("click", async ()=> {
+    try {
+        const apiUsers = await fetchClients();
+        const transformedClients = transformClients(apiUsers);
+
+        const filteredClients = filterNewClients(transformedClients, clients);
+
+        if (filteredClients.length === 0) {
+            console.log("There are no new clients.")
+            return;
+        }
+
+        clients.push(...filteredClients);
+        filterClients();
+        updateClientStats();
+
+        const isSaved = saveClients();
+
+        if (!isSaved) {
+            alert("Changes could not be saved permanently. They may be lost when you refresh the page.");
+        } else {
+            console.log(`${filteredClients.length} clients imported successfully.`)
+        }
+
+    } catch (error) {
+        console.error(error)
+    }
 });
 
 function renderClients(filteredClients) {
@@ -448,40 +479,6 @@ function isValidClient(client) {
     return validClientId && validClientName && validClientEmail && validClientStatus && validClientNextAppointment;
 }
 
-filterClients();
-updateClientStats();
-
-const importClientsBtn = document.getElementById("import-clients-btn");
-
-importClientsBtn.addEventListener("click", async ()=> {
-    try {
-        const apiUsers = await fetchClients();
-        const transformedClients = transformClients(apiUsers);
-
-        const filteredClients = filterNewClients(transformedClients, clients);
-
-        if (filteredClients.length === 0) {
-            console.log("There are no new clients.")
-            return;
-        }
-
-        clients.push(...filteredClients);
-        filterClients();
-        updateClientStats();
-
-        const isSaved = saveClients();
-
-        if (!isSaved) {
-            alert("Changes could not be saved permanently. They may be lost when you refresh the page.");
-        } else {
-            console.log(`${filteredClients.length} clients imported successfully.`)
-        }
-
-    } catch (error) {
-        console.error(error)
-    }
-});
-
 async function fetchClients() {
     const response = await fetch("https://jsonplaceholder.typicode.com/users");
 
@@ -559,3 +556,6 @@ function filterNewClients(importedClients, existingClients) {
 
     return newClients;
 }
+
+filterClients();
+updateClientStats();
