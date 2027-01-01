@@ -450,3 +450,89 @@ function isValidClient(client) {
 
 filterClients();
 updateClientStats();
+
+const importClientsBtn = document.getElementById("import-clients-btn");
+
+importClientsBtn.addEventListener("click", async ()=> {
+    try {
+        const apiUsers = await fetchClients();
+        const transformedClients = transformClients(apiUsers);
+
+        console.log(transformedClients);
+    } catch (error) {
+        console.error(error)
+    }
+});
+
+async function fetchClients() {
+    const response = await fetch("https://jsonplaceholder.typicode.com/users");
+
+    if (!response.ok) {
+        throw new Error(`Failed to fetch client data! HTTP status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    
+    return data;
+}
+
+function transformClients(apiUsers) {
+    if (!Array.isArray(apiUsers)) {
+        throw new Error("Invalid API response: expected an array of users.");
+    }
+
+    if (!apiUsers.every(apiUser => isValidAPIUser(apiUser))) {
+        throw new Error("Invalid API response: one or more users contain invalid data.");
+    }
+
+    const transformedClients = apiUsers.map((apiUser) => {
+        return {
+            id: crypto.randomUUID(),
+            name: apiUser.name.trim(),
+            email: apiUser.email.trim(),
+            status: "lead",
+            nextAppointment: ""
+        }
+    });
+
+    if (!transformedClients.every(client => isValidClient(client))) {
+        throw new Error("Invalid updated API response: one or more users contain invalid data.");
+    }
+
+    return transformedClients;
+}
+
+function isValidAPIUser(apiUser) {
+    if (typeof apiUser !== "object" || apiUser === null || Array.isArray(apiUser)) {
+        return false;
+    }
+
+    if (typeof apiUser.name !== "string" || 
+        apiUser.name.trim().length === 0) {
+        return false;
+    }
+
+    if ( typeof apiUser.email !== "string" ||
+        apiUser.email.trim().length === 0 ||
+        !apiUser.email.includes("@")) {
+        return false;
+    }
+
+    return true;
+}
+
+function isDuplicateClient(importedClient, existingClients) {
+    const duplicated = existingClients.some(existingClient => 
+        existingClient.email.toLowerCase().trim() === importedClient.email.toLowerCase().trim()
+    )
+
+    return duplicated;
+}
+
+function filterNewClients(importedClients, existingClients) {
+    const filteredNewClients = importedClients.filter(importedClient => 
+        !isDuplicateClient(importedClient, existingClients)
+    );
+
+    return filteredNewClients
+}
