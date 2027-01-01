@@ -458,7 +458,25 @@ importClientsBtn.addEventListener("click", async ()=> {
         const apiUsers = await fetchClients();
         const transformedClients = transformClients(apiUsers);
 
-        console.log(transformedClients);
+        const filteredClients = filterNewClients(transformedClients, clients);
+
+        if (filteredClients.length === 0) {
+            console.log("There are no new clients.")
+            return;
+        }
+
+        clients.push(...filteredClients);
+        filterClients();
+        updateClientStats();
+
+        const isSaved = saveClients();
+
+        if (!isSaved) {
+            alert("Changes could not be saved permanently. They may be lost when you refresh the page.");
+        } else {
+            console.log(`${filteredClients.length} clients imported successfully.`)
+        }
+
     } catch (error) {
         console.error(error)
     }
@@ -530,9 +548,14 @@ function isDuplicateClient(importedClient, existingClients) {
 }
 
 function filterNewClients(importedClients, existingClients) {
-    const filteredNewClients = importedClients.filter(importedClient => 
-        !isDuplicateClient(importedClient, existingClients)
-    );
+    const newClients = [];
 
-    return filteredNewClients
+    importedClients.forEach((importedClient) => {
+        if (!isDuplicateClient(importedClient, newClients) && 
+            !isDuplicateClient(importedClient, existingClients)) {
+            newClients.push(importedClient);
+        }
+    });
+
+    return newClients;
 }
