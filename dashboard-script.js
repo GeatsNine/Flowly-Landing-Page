@@ -180,6 +180,9 @@ resetFiltersBtn.addEventListener("click", () => {
 });
 
 importClientsBtn.addEventListener("click", async ()=> {
+    importClientsBtn.disabled = true;
+    importClientsBtn.textContent = "Loading...";
+
     try {
         const apiUsers = await fetchClients();
         const transformedClients = transformClients(apiUsers);
@@ -202,9 +205,11 @@ importClientsBtn.addEventListener("click", async ()=> {
         } else {
             console.log(`${filteredClients.length} clients imported successfully.`)
         }
-
     } catch (error) {
         console.error(error)
+    } finally {
+        importClientsBtn.disabled = false;
+        importClientsBtn.textContent = "Import Clients";
     }
 });
 
